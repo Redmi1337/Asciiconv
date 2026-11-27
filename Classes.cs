@@ -88,7 +88,7 @@ To use it write dotnet run in the core directory of the app, --$YOUR_PATH
         {
             _bitmap = bitmap;
         }
-        public char[][] Convert(string args)
+        public char[][] Convert(string args ="a")
         {
             char[][] result = new char[_bitmap.Height][];
             char[] _table = _asciiTable;
