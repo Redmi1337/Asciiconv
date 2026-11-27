@@ -6,7 +6,7 @@ namespace Asciidraw
     {
         public static void Help(string[] args)
         {
-            if(args.Length > 1 && args[0] == "-h" || args[0] == "--help")
+            if(args.Length > 1 && args[0] == "-h" || args.Length > 1 && args[0] == "--help")
             {
                 Console.Write(@"Asciiconv
 
@@ -85,8 +85,8 @@ To use it write dotnet run in the core directory of the app, path_to_your_image
         't', 'f', '{', 'n', 'y', 'F', 'o', 'k', '3', '5', 'S', 'P', 'U', 'K', '6',
         'O', 'D', '#', '8', '@', 'N', 'M'
         ];
-        private readonly char[] _unicodeTable = 
-        [ 
+        private readonly char[] _unicodeTable =
+        [
         ' ', '´', '.', '-', ':', '~', '^', '!', '*', '+', '=', 'l', 'i', 't', '{',
         'y', 'F', 'k', '5', 'P', 'U', '6', 'D', '#', '@', 'M', 'Ø', '●',
         '▩', '▒', '▓', '█'
