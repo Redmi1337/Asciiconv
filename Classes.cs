@@ -11,8 +11,8 @@ namespace Asciidraw
                 Console.Write(@"Asciiconv
 
 This is an app that translates images to ascii or unicode.
-To use it write dotnet run in the core directory of the app, --$YOUR_PATH
-(optional flags) write your terminal resolution(like 320, 128 etc) and then you can write ascii(a) or unicode(u) (its ascii by default).
+To use it write dotnet run in the core directory of the app, path_to_your_image
+(optional flags) terminal resolution(like 320, 128 etc) and you can write ascii(a) or unicode(u) (its ascii by default).
 ");
                 Environment.Exit(0);
             }
@@ -47,14 +47,14 @@ To use it write dotnet run in the core directory of the app, --$YOUR_PATH
     {
         public static Bitmap ResizeBitmap(Bitmap bitmap, int maxWidth = 350)
         {
-            /*const float WIDTH_OFFSET = 1.5f;
+            const float WIDTH_OFFSET = 1.5f;
             int newHeight = (int)(bitmap.Height / WIDTH_OFFSET * maxWidth / bitmap.Width);
             if (bitmap.Width > maxWidth || bitmap.Height > newHeight) bitmap = new Bitmap(bitmap, new Size(maxWidth, (int)newHeight));
-            return bitmap;*/
-            if (bitmap.Width <= maxWidth)return bitmap;
+            return bitmap;
+            /*if (bitmap.Width <= maxWidth)return bitmap;
 
             int newHeight = Math.Max(1, bitmap.Height * maxWidth / bitmap.Width);
-            return new Bitmap(bitmap, new Size(maxWidth, newHeight));
+            return new Bitmap(bitmap, new Size(maxWidth, newHeight));*/
         }
         public static void Grayscale(this Bitmap bitmap)
         {
@@ -79,30 +79,45 @@ To use it write dotnet run in the core directory of the app, --$YOUR_PATH
     public class BitmapToAscii
     {
         private readonly Bitmap _bitmap;
-        private readonly char[] _asciiTable = [' ', '.', ':', '-', '=', '+', '*', '#', '%', '@'];
-        private readonly char[] _unicodeTable = [ ' ', '·', '∙', '⋅', '⠂', '⠄', '⠌', '⠇', '⠏', '⠟', '⠿',
-                                                '─', '│', '┌', '┐', '└', '┘', '┼', '═', '║', '╔', '╗',
-                                                '╚', '╝', '╬', '░', '▒', '▓','▁', '▂', '▃', '▄', '▅',
-                                                '▆', '▇', '█' ];
+        private readonly char[] _asciiTable = [
+        //' ', '.', ':', '-', '=', '+', '*', '#', '%', '@'
+        ' ', '.', '-', ',', ':', '~', '^', '!', '*', 'r', '+', '=', 'l', 'v', 'i',
+        't', 'f', '{', 'n', 'y', 'F', 'o', 'k', '3', '5', 'S', 'P', 'U', 'K', '6',
+        'O', 'D', '#', '8', '@', 'N', 'M'
+        ];
+        private readonly char[] _unicodeTable = 
+        [ 
+        ' ', '´', '.', '-', ':', '~', '^', '!', '*', '+', '=', 'l', 'i', 't', '{',
+        'y', 'F', 'k', '5', 'P', 'U', '6', 'D', '#', '@', 'M', 'Ø', '●',
+        '▩', '▒', '▓', '█'
+        ];
         public BitmapToAscii(Bitmap bitmap)
         {
             _bitmap = bitmap;
         }
-        public char[][] Convert(string args ="a")
+        public char[][] Convert(string args)
         {
             char[][] result = new char[_bitmap.Height][];
-            char[] _table = _asciiTable;
-            switch (args)
+            char[] _table = { };
+            /*switch (args)
             {
                 case "ascii":
                 case "a":
                     _table = _asciiTable;
                     break;
+
                 case "unicode":
                 case "u":
                     _table = _unicodeTable;
                     break;
-            }
+                default:
+                    _table = _asciiTable;
+                    break;
+                    }*/
+
+            if (args.Contains('u')) _table = _unicodeTable;
+            else _table = _asciiTable;
+
 
             for (int y = 0; y < _bitmap.Height; y++)
             {
