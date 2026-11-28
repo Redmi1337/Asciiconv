@@ -4,18 +4,15 @@ namespace Asciidraw
 {
     static class Get
     {
-        public static void Help(string[] args)
+        public static void Help()
         {
-            if(args.Length > 1 && args[0] == "-h" || args.Length > 1 && args[0] == "--help")
-            {
-                Console.Write(@"Asciiconv
+            Console.Write(@"Asciiconv
 
 This is an app that translates images to ascii or unicode.
 To use it write dotnet run in the core directory of the app, path_to_your_image
 (optional flags) terminal resolution(like 320, 128 etc) and you can write ascii(a) or unicode(u) (its ascii by default).
 ");
-                Environment.Exit(0);
-            }
+            Environment.Exit(0);
         }
         public static string FilePath(string[] args)
         {
@@ -42,10 +39,14 @@ To use it write dotnet run in the core directory of the app, path_to_your_image
             Environment.Exit(1);
             return string.Empty;
         }
+        public static void Saved(char[][] chars)
+        {
+            File.WriteAllLines("image.txt", chars.Select(r => new string(r)));
+        }
     }
     static class Render
     {
-        public static Bitmap ResizeBitmap(Bitmap bitmap, int maxWidth = 350)
+        public static Bitmap ResizeBitmap(Bitmap bitmap, int maxWidth)
         {
             const float WIDTH_OFFSET = 1.5f;
             int newHeight = (int)(bitmap.Height / WIDTH_OFFSET * maxWidth / bitmap.Width);
@@ -68,6 +69,7 @@ To use it write dotnet run in the core directory of the app, path_to_your_image
                 }
             }
         }
+        //This method just outputs everything in console, its simple
         public static void Draw(char[][] chars)
         {
             foreach(char[] row in chars)
@@ -79,12 +81,13 @@ To use it write dotnet run in the core directory of the app, path_to_your_image
     public class BitmapToAscii
     {
         private readonly Bitmap _bitmap;
+        //This is a ASCII table that is used by defaul
         private readonly char[] _asciiTable = [
-        //' ', '.', ':', '-', '=', '+', '*', '#', '%', '@'
         ' ', '.', '-', ',', ':', '~', '^', '!', '*', 'r', '+', '=', 'l', 'v', 'i',
         't', 'f', '{', 'n', 'y', 'F', 'o', 'k', '3', '5', 'S', 'P', 'U', 'K', '6',
         'O', 'D', '#', '8', '@', 'N', 'M'
         ];
+        //This is a unicode table that is used when user asks to
         private readonly char[] _unicodeTable =
         [
         ' ', '´', '.', '-', ':', '~', '^', '!', '*', '+', '=', 'l', 'i', 't', '{',
@@ -95,25 +98,11 @@ To use it write dotnet run in the core directory of the app, path_to_your_image
         {
             _bitmap = bitmap;
         }
+        //This method converts bitmap into array of symbols
         public char[][] Convert(string args)
         {
             char[][] result = new char[_bitmap.Height][];
             char[] _table = { };
-            /*switch (args)
-            {
-                case "ascii":
-                case "a":
-                    _table = _asciiTable;
-                    break;
-
-                case "unicode":
-                case "u":
-                    _table = _unicodeTable;
-                    break;
-                default:
-                    _table = _asciiTable;
-                    break;
-                    }*/
 
             if (args.Contains('u')) _table = _unicodeTable;
             else _table = _asciiTable;
