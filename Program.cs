@@ -11,7 +11,7 @@ namespace Asciiconv
             {
                 Get.Help();
             }
-            //Console.Clear();
+            Console.Clear();
 
             //Creates a bitmap
             var bitmap = new Bitmap(Get.FilePath(args));
