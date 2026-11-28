@@ -7,11 +7,12 @@ namespace Asciiconv
         static void Main(string[] args)
         {
             //Checks if user needs help by throwing -h or --help flag
-            if (args.Length > 1 && args[0] == "-h" || args.Length > 1 && args[0] == "--help")
+            if (args.Length > 0 && args[0] == "-h" || args.Length > 0 && args[0] == "--help")
             {
                 Get.Help();
             }
-            Console.Clear();
+            //Console.Clear();
+
             //Creates a bitmap
             var bitmap = new Bitmap(Get.FilePath(args));
             //Converts it to grayscale using (R+G+B)/3

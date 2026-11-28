@@ -10,7 +10,8 @@ namespace Asciidraw
 
 This is an app that translates images to ascii or unicode.
 To use it write dotnet run in the core directory of the app, path_to_your_image
-(optional flags) terminal resolution(like 320, 128 etc) and you can write ascii(a) or unicode(u) (its ascii by default).
+* No dashes are needed before any flags
+(optional flags) terminal resolution(like 320, 128 etc), you can write ascii(a) or unicode(u) (its ascii by default) and save it to file in core programs directory, ""s"" flag.
 ");
             Environment.Exit(0);
         }
